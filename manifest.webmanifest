@@ -1,0 +1,17 @@
+{
+  "name": "Scripture Lifeline",
+  "short_name": "Scripture Lifeline",
+  "description": "Memorize Bible verses with daily verses, first-letter, fill-in-the-blank, and reference challenges. The right Scripture at the right time.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f4f4",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
