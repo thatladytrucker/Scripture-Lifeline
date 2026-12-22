@@ -1,0 +1,25 @@
+Scripture Lifeline - Step 1: PWA packaging files
+
+1. Upload these files to the root of your GitHub repo (Scripture-Lifeline):
+   - manifest.webmanifest
+   - service-worker.js
+   - icons/icon-192.png
+   - icons/icon-512.png
+   - icons/maskable-512.png
+   (Keep the icons inside a folder named "icons".)
+
+2. Edit index.html: right after the line
+   <meta name="theme-color" content="#2563eb">
+   add these two lines:
+   <link rel="manifest" href="/manifest.webmanifest">
+   <link rel="icon" href="/icons/icon-192.png">
+
+3. Just before the closing </body> tag, add:
+   <script>
+   if ("serviceWorker" in navigator) {
+     navigator.serviceWorker.register("/service-worker.js");
+   }
+   </script>
+
+4. Commit. Netlify deploys automatically. Then tell Amani and we will
+   verify the live site is installable and PWABuilder-ready.
