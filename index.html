@@ -7,7 +7,8 @@
 <title>Scripture Lifeline</title>
 
 <meta name="theme-color" content="#2563eb">
-
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
 <style>
 
 :root{
@@ -585,6 +586,10 @@ loadVerses();
 loadEmergency();
 updateStats();
 
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js");
+}
 </script>
 
 </body>
