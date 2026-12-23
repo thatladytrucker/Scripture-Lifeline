@@ -414,31 +414,65 @@ document.getElementById(
 
 }
 
+let blankAnswers=[];
+let blankVerseIndex=null;
+let referenceVerseIndex=null;
+
+function cleanWord(w){
+return w.toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+
 function fillBlank(index){
 
 challengeCount++;
 saveChallenge();
 
 const verse=verses[index];
+blankVerseIndex=index;
+blankAnswers=[];
 
-const words=
-verse.text.split(" ");
+const words=verse.text.split(" ");
 
-const result=
-words.map((word,i)=>{
-
+const result=words.map((word,i)=>{
 if(i%3===0){
-return "_____";
+blankAnswers.push(word);
+return `<input class="blankInput" data-blank="${blankAnswers.length-1}" placeholder="_____" style="width:90px;display:inline-block;padding:4px;margin:2px;">`;
 }
-
 return word;
-
 }).join(" ");
 
-document.getElementById(
-"blankArea"
-).innerHTML=
-`<div class="challenge">${result}</div>`;
+document.getElementById("blankArea").innerHTML=
+`<div class="challenge">${result}</div>
+<br>
+<button onclick="checkFillBlank()">Check Answers</button>
+<div id="blankFeedback"></div>`;
+
+}
+
+function checkFillBlank(){
+
+const inputs=document.querySelectorAll(".blankInput");
+let correct=0;
+
+inputs.forEach((input)=>{
+const answer=blankAnswers[parseInt(input.dataset.blank)];
+if(cleanWord(input.value)===cleanWord(answer)){
+correct++;
+input.style.border="2px solid green";
+}else{
+input.style.border="2px solid red";
+}
+});
+
+const total=blankAnswers.length;
+const feedback=document.getElementById("blankFeedback");
+
+if(correct===total){
+feedback.innerHTML=`<p>🎉 All ${total} correct! +10 Mastery Points.</p>`;
+if(blankVerseIndex!==null) updateMastery(blankVerseIndex,10);
+}else{
+feedback.innerHTML=`<p>${correct} of ${total} correct. The red ones need another try — you can do it!</p>`;
+}
 
 }
 
@@ -448,29 +482,49 @@ challengeCount++;
 saveChallenge();
 
 const verse=verses[index];
+referenceVerseIndex=index;
 
-document.getElementById(
-"referenceArea"
-).innerHTML=
+document.getElementById("referenceArea").innerHTML=
 `
 <div class="challenge">
-
 ${verse.text}
-
 <br><br>
-
-Book: _______
-
+<label>Book: <input id="refBook" placeholder="e.g. John" style="width:140px;display:inline-block;padding:4px;"></label>
 <br><br>
-
-Chapter: _______
-
+<label>Chapter: <input id="refChapter" placeholder="e.g. 3" inputmode="numeric" style="width:80px;display:inline-block;padding:4px;"></label>
 <br><br>
-
-Verse: _______
-
+<label>Verse: <input id="refVerse" placeholder="e.g. 16" inputmode="numeric" style="width:80px;display:inline-block;padding:4px;"></label>
+<br><br>
+<button onclick="checkReference()">Check Reference</button>
+<div id="referenceFeedback"></div>
 </div>
 `;
+
+}
+
+function checkReference(){
+
+const verse=verses[referenceVerseIndex];
+const book=document.getElementById("refBook");
+const chapter=document.getElementById("refChapter");
+const verseInput=document.getElementById("refVerse");
+
+const bookOk=cleanWord(book.value)===cleanWord(String(verse.book));
+const chapterOk=cleanWord(chapter.value)===cleanWord(String(verse.chapter));
+const verseOk=cleanWord(verseInput.value)===cleanWord(String(verse.verse));
+
+book.style.border=bookOk?"2px solid green":"2px solid red";
+chapter.style.border=chapterOk?"2px solid green":"2px solid red";
+verseInput.style.border=verseOk?"2px solid green":"2px solid red";
+
+const feedback=document.getElementById("referenceFeedback");
+
+if(bookOk&&chapterOk&&verseOk){
+feedback.innerHTML=`<p>🎉 Correct — ${verse.book} ${verse.chapter}:${verse.verse}! +10 Mastery Points.</p>`;
+updateMastery(referenceVerseIndex,10);
+}else{
+feedback.innerHTML=`<p>Not quite yet. Green is right, red needs another try.</p>`;
+}
 
 }
 
